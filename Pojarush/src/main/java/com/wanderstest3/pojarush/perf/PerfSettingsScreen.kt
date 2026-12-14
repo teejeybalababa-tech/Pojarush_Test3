@@ -17,7 +17,7 @@ fun PerfSettingsScreen(store: PerfStore, suggested: PerfPreset, onClose: () -> U
     fun update(n: PerfSettings) { s = n.copy(preset = PerfPreset.CUSTOM); store.save(s) }
     fun applyPreset(p: PerfPreset) { s = PerfSettings.forPreset(p); store.save(s) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+    Column(Modifier.fillMaxWidth().padding(16.dp),,
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Performance", style = MaterialTheme.typography.headlineSmall)
         Text("Suggested for this phone: ${suggested.label}", style = MaterialTheme.typography.bodyMedium)
@@ -62,7 +62,7 @@ fun PerfSettingsScreen(store: PerfStore, suggested: PerfPreset, onClose: () -> U
         SwitchRow("Low-memory mode", s.lowMemoryMode) { update(s.copy(lowMemoryMode = it)) }
         SwitchRow("Pause when app is in background", s.pauseWhenBackgrounded) { update(s.copy(pauseWhenBackgrounded = it)) }
 
-        Button(onClick = onClose, Modifier.fillMaxWidth()) { Text("Done") }
+        
     }
 }
 
