@@ -305,6 +305,11 @@ private fun PojarushScreen() {
                                 ResolutionSettings(settings) {}
                                 GraphicsApiSettings(settings)
                                 MemorySettings(settings)
+                                              com.wanderstest3.pojarush.perf.PerfSettingsScreen(
+    store = remember { com.wanderstest3.pojarush.perf.PerfStore(context) },
+    suggested = remember { com.wanderstest3.pojarush.perf.suggestPreset(context) },
+    onClose = {}
+)
                             }
                             Section.Interface -> {
                                 val settings = remember { ControlSettings(context) }
