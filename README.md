@@ -1,4 +1,4 @@
-# Pojarush_Test3
+# JVLauncher
 
 **Minecraft: Java Edition 26.3 on Android, running natively.**
 
