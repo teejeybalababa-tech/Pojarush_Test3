@@ -17,8 +17,10 @@ fun PerfSettingsScreen(store: PerfStore, suggested: PerfPreset, onClose: () -> U
     fun update(n: PerfSettings) { s = n.copy(preset = PerfPreset.CUSTOM); store.save(s) }
     fun applyPreset(p: PerfPreset) { s = PerfSettings.forPreset(p); store.save(s) }
 
-    Column(Modifier.fillMaxWidth().padding(16.dp),,
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+    modifier = Modifier.fillMaxWidth().padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp)
+) {
         Text("Performance", style = MaterialTheme.typography.headlineSmall)
         Text("Suggested for this phone: ${suggested.label}", style = MaterialTheme.typography.bodyMedium)
 
