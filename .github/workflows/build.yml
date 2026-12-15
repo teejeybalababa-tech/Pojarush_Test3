@@ -1,0 +1,26 @@
+name: Build APK
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Build native libs if missing
+        run: |
+          if [ ! -f Pojarush/src/main/jniLibs/arm64-v8a/libhorizon_android.so ]; then
+            rustup target add aarch64-linux-android
+            sdkmanager "ndk;25.2.9519653"
+            ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653 ./horizon/android/build-android.sh
+          fi
+      - run: chmod +x gradlew
+      - run: ./gradlew :Pojarush:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pojarush-debug-apk
+          path: Pojarush/build/outputs/apk/debug/*.apk
