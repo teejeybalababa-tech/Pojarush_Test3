@@ -13,7 +13,7 @@ sealed class ImportResult {
 
 /**
  * Imports resource packs picked with the system file picker
- * (ActivityResultContracts.OpenMultipleDocuments, mime "*/*").
+ 
  * Accepts .zip / .mcpack. A pack must contain pack.mcmeta (Java format).
  * .jar files are rejected: they're Java mods/loaders, which Horizon can't run.
  */
